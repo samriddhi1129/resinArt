@@ -1,0 +1,173 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-honey: var(--honey);
+  --color-amber-deep: var(--amber-deep);
+  --color-cocoa: var(--cocoa);
+  --color-cream: var(--cream);
+  --color-blush: var(--blush);
+  --font-display: var(--font-display);
+  --font-serif: var(--font-serif);
+  --font-script: var(--font-script);
+  --font-sans: var(--font-sans);
+}
+
+:root {
+  --radius: 1rem;
+
+  /* Brand palette derived from the ResinBee logo */
+  --cream: oklch(0.985 0.012 80);
+  --honey: oklch(0.80 0.155 75);
+  --amber-deep: oklch(0.62 0.16 55);
+  --cocoa: oklch(0.32 0.06 45);
+  --blush: oklch(0.92 0.035 30);
+
+  --background: oklch(0.985 0.012 80);
+  --foreground: oklch(0.28 0.05 45);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.28 0.05 45);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.28 0.05 45);
+  --primary: oklch(0.62 0.16 55);
+  --primary-foreground: oklch(0.99 0.01 80);
+  --secondary: oklch(0.92 0.04 75);
+  --secondary-foreground: oklch(0.32 0.06 45);
+  --muted: oklch(0.95 0.02 75);
+  --muted-foreground: oklch(0.5 0.05 50);
+  --accent: oklch(0.80 0.155 75);
+  --accent-foreground: oklch(0.28 0.05 45);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.99 0.01 80);
+  --border: oklch(0.89 0.025 70);
+  --input: oklch(0.89 0.025 70);
+  --ring: oklch(0.62 0.16 55);
+
+  --font-display: "Playfair Display", "Cormorant Garamond", serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-script: "Dancing Script", cursive;
+  --font-sans: "Inter", system-ui, sans-serif;
+
+  --gradient-honey: linear-gradient(135deg, oklch(0.88 0.13 80) 0%, oklch(0.72 0.17 60) 50%, oklch(0.55 0.14 45) 100%);
+  --gradient-warm: linear-gradient(160deg, oklch(0.985 0.012 80) 0%, oklch(0.95 0.04 75) 60%, oklch(0.92 0.06 65) 100%);
+  --gradient-glow: radial-gradient(circle at 30% 20%, oklch(0.88 0.13 80 / 0.5), transparent 60%);
+
+  --shadow-soft: 0 10px 40px -15px oklch(0.55 0.14 45 / 0.25);
+  --shadow-glow: 0 20px 60px -20px oklch(0.72 0.17 60 / 0.45);
+  --shadow-card: 0 4px 24px -8px oklch(0.32 0.06 45 / 0.15);
+}
+
+.dark {
+  --background: oklch(0.18 0.02 45);
+  --foreground: oklch(0.96 0.02 75);
+  --card: oklch(0.22 0.03 45);
+  --card-foreground: oklch(0.96 0.02 75);
+  --primary: oklch(0.80 0.155 75);
+  --primary-foreground: oklch(0.22 0.03 45);
+  --border: oklch(0.35 0.04 50);
+  --input: oklch(0.35 0.04 50);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+@utility text-gradient-honey {
+  background: var(--gradient-honey);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility bg-gradient-honey {
+  background: var(--gradient-honey);
+}
+
+@utility bg-gradient-warm {
+  background: var(--gradient-warm);
+}
+
+@utility glass {
+  background: color-mix(in oklab, white 60%, transparent);
+  backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid color-mix(in oklab, white 40%, transparent);
+}
+
+@utility glass-dark {
+  background: color-mix(in oklab, var(--cream) 70%, transparent);
+  backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid color-mix(in oklab, var(--honey) 25%, transparent);
+}
+
+@utility shadow-soft {
+  box-shadow: var(--shadow-soft);
+}
+@utility shadow-glow {
+  box-shadow: var(--shadow-glow);
+}
+@utility shadow-card {
+  box-shadow: var(--shadow-card);
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(3deg); }
+}
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@utility animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+@utility animate-float-slow {
+  animation: float-slow 4s ease-in-out infinite;
+}
